@@ -58,10 +58,26 @@ function tagHtml(list){return list.map(function(t){return '<span class="tag">'+e
     var f=b.getAttribute("data-f");
     b.querySelector(".n").textContent=all.filter(function(x){return f==="all"||x.getAttribute("data-kind")===f}).length;
     b.addEventListener("click",function(){
+      if(b.getAttribute("aria-pressed")==="true")return;
       btns.forEach(function(o){o.setAttribute("aria-pressed",String(o===b))});
-      all.forEach(function(x){x.hidden=!(f==="all"||x.getAttribute("data-kind")===f)});
+      var still=!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&Element.prototype.animate;
+      var before=new Map();
+      if(still)all.concat([head]).forEach(function(x){if(!x.hidden)before.set(x,x.getBoundingClientRect())});
+      all.forEach(function(x){x.hidden=!(f==="all"||x.getAttribute("data-kind")===f);x.classList.remove("reveal","in")});
       head.hidden=!m.querySelector(".mini:not([hidden])");
       g.hidden=!g.querySelector(".card:not([hidden])");
+      if(!still)return;
+      var i=0;
+      all.concat([head]).forEach(function(x){
+        if(x.hidden)return;
+        var r=x.getBoundingClientRect(),o=before.get(x);
+        if(o){
+          var dx=o.left-r.left,dy=o.top-r.top;
+          if(dx||dy)x.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:500,easing:"cubic-bezier(0.22, 1, 0.36, 1)"});
+        }else{
+          x.animate([{opacity:0,transform:"translateY(16px) scale(.98)"},{opacity:1,transform:"none"}],{duration:450,delay:60*i++,easing:"cubic-bezier(0.22, 1, 0.36, 1)",fill:"backwards"});
+        }
+      });
     });
   });
 })();
@@ -161,3 +177,25 @@ themeBtn.addEventListener("click",function(){
       {duration:600,easing:"cubic-bezier(0.22, 1, 0.36, 1)",pseudoElement:"::view-transition-new(root)"});
   });
 });
+
+/* ===== Scroll reveal ===== */
+(function(){
+  if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.documentElement.classList.add("js-motion");
+  var groups=[".sec-head",".about",".look",".skill","#projects .pfilter","#projectsGrid .card","#moreHead","#moreGrid .mini",".timeline li","#contact .sec-head ~ *"];
+  var items=[];
+  groups.forEach(function(sel){
+    [].slice.call(document.querySelectorAll(sel)).forEach(function(e,i){
+      if(items.indexOf(e)>-1)return;
+      e.classList.add("reveal");
+      if(e.matches(".mini,.skill"))e.style.setProperty("--d",(i%2)*0.08+"s");
+      items.push(e);
+    });
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(!en.isIntersecting)return;var t=en.target;t.classList.add("in");io.unobserve(t);
+      /* hand the element back to its own hover transitions once it has arrived */
+      setTimeout(function(){t.classList.remove("reveal","in");t.style.removeProperty("--d")},1000);});
+  },{rootMargin:"0px 0px -10% 0px",threshold:0.08});
+  items.forEach(function(e){io.observe(e)});
+})();
