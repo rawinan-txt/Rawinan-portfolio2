@@ -7,7 +7,7 @@ var PROFILE = {
 
 var SKILLS = [
   {t:"Programming", tags:["Python","Java","JavaScript"]},
-  {t:"Web Development", tags:["HTML","CSS","JavaScript"]},
+  {t:"Web Development", tags:["HTML","CSS","JavaScript","Node.js","Express"]},
   {t:"Database", tags:["MySQL","ER / EER Modelling","Relational Database Design"]},
   {t:"Analysis & Documentation", tags:["Business Process Analysis","Business Rules","Technical Documentation","Applied Statistics"]},
   {t:"Tools", tags:["Git","GitHub","VS Code","Figma","AI tools"]}
