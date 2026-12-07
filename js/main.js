@@ -20,20 +20,49 @@ var ICON={
 /* ===== Projects ===== */
 function tagHtml(list){return list.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')}
 (function(){
-  var g=document.getElementById("projectsGrid");
+  var g=document.getElementById("projectsGrid"),m=document.getElementById("moreGrid");
+  function links(p){
+    var l='<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub</a>';
+    if(p.demo)l+='<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">Live demo '+ICON.ext+'</a>';
+    return l;
+  }
+  function badge(p){return '<span class="badge'+(p.kind==="team"?' team':'')+'">'+esc(p.type)+'</span>'}
   PROJECTS.forEach(function(p){
-    var tech=p.tags.map(function(t){return '<div><div class="tech-label">'+esc(t[0])+'</div><div class="tags">'+tagHtml(t[1])+'</div></div>'}).join('');
-    var links='<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub repository</a>';
-    if(p.demo)links+='<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">Live demo '+ICON.ext+'</a>';
-    var c=el("article",{class:"card"},
-      (p.image?'<figure class="shot"><img src="'+p.image.src+'" alt="'+esc(p.image.alt)+'"></figure>':'')+
-      '<div><span class="badge'+(p.kind==="team"?' team':'')+'">'+esc(p.type)+'</span>'+
-      '<h3><button type="button" data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'+
-      '<p>'+esc(p.desc)+'</p>'+
-      '<div class="role"><b>My role</b>'+esc(p.role)+'</div>'+
-      '<span class="more" aria-hidden="true">View details <span class="arr">&rarr;</span></span></div>'+
-      '<aside>'+tech+'<div class="plinks">'+links+'</div></aside>');
-    g.appendChild(c);
+    if(p.featured){
+      var tech=p.tags.map(function(t){return '<div><div class="tech-label">'+esc(t[0])+'</div><div class="tags">'+tagHtml(t[1])+'</div></div>'}).join('');
+      var c=el("article",{class:"card","data-kind":p.kind},
+        (p.image?'<figure class="shot"><img src="'+p.image.src+'" alt="'+esc(p.image.alt)+'"></figure>':'')+
+        '<div>'+badge(p)+
+        '<h3><button type="button" data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'+
+        '<p>'+esc(p.desc)+'</p>'+
+        '<div class="role"><b>My role</b>'+esc(p.role)+'</div>'+
+        '<span class="more" aria-hidden="true">View details <span class="arr">&rarr;</span></span></div>'+
+        '<aside>'+tech+'<div class="plinks">'+links(p).replace(' GitHub<',' GitHub repository<')+'</div></aside>');
+      g.appendChild(c);
+    }else{
+      var flat=[];p.tags.forEach(function(t){flat=flat.concat(t[1])});
+      var n=el("article",{class:"mini","data-kind":p.kind},
+        (p.image?'<figure class="mthumb"><img src="'+p.image.src+'" alt="'+esc(p.image.alt)+'" loading="lazy"></figure>':'')+
+        '<div class="mbody">'+badge(p)+
+        '<h3><button type="button" data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'+
+        '<p>'+esc(p.desc)+'</p>'+
+        '<div class="tags">'+tagHtml(flat.slice(0,4))+'</div>'+
+        '<div class="plinks">'+links(p)+'</div></div>');
+      m.appendChild(n);
+    }
+  });
+  /* filter */
+  var btns=[].slice.call(document.querySelectorAll(".pfilter button")),head=document.getElementById("moreHead");
+  var all=[].slice.call(document.querySelectorAll("#projects [data-kind]"));
+  btns.forEach(function(b){
+    var f=b.getAttribute("data-f");
+    b.querySelector(".n").textContent=all.filter(function(x){return f==="all"||x.getAttribute("data-kind")===f}).length;
+    b.addEventListener("click",function(){
+      btns.forEach(function(o){o.setAttribute("aria-pressed",String(o===b))});
+      all.forEach(function(x){x.hidden=!(f==="all"||x.getAttribute("data-kind")===f)});
+      head.hidden=!m.querySelector(".mini:not([hidden])");
+      g.hidden=!g.querySelector(".card:not([hidden])");
+    });
   });
 })();
 

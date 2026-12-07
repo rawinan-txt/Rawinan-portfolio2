@@ -69,7 +69,7 @@
       <div class="a-right">
         <p class="a-intro">I'm a second-year ICT student at Mahidol University.</p>
         <p>I like building apps and websites and testing them myself. I have a foundation in Python, Java, JavaScript, HTML and CSS, and I have learned backend basics with Node.js and Express. I'm also interested in data analysis and in how technology can improve business processes.</p>
-        <p>So far I have built two individual projects, a condo search website with a 3D building explorer and a research tool for historical gold prices, and worked in teams on a database design and a condominium management prototype.</p>
+        <p>On my own I have built a condo search website with a 3D building explorer, a research tool for historical gold prices and a browser strategy game. I have also worked in teams on a database design and a condominium management prototype.</p>
       <dl class="summary">
         <div><dt>University</dt><dd>Mahidol University</dd></div>
         <div><dt>Field</dt><dd>Information and Communication Technology</dd></div>
@@ -102,7 +102,14 @@
 
   <section id="projects">
     <div class="sec-head"><div class="eyebrow">Projects</div><h2>Selected work</h2><p>Open a project for details.</p></div>
+    <div class="pfilter" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All <span class="n"></span></button>
+      <button type="button" data-f="individual" aria-pressed="false">Individual <span class="n"></span></button>
+      <button type="button" data-f="team" aria-pressed="false">Team <span class="n"></span></button>
+    </div>
     <div class="projects" id="projectsGrid"></div>
+    <h3 class="more-head" id="moreHead">More projects</h3>
+    <div class="minis" id="moreGrid"></div>
   </section>
 
   <section id="education">
