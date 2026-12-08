@@ -22,7 +22,7 @@ function tagHtml(list){return list.map(function(t){return '<span class="tag">'+e
 (function(){
   var g=document.getElementById("projectsGrid"),m=document.getElementById("moreGrid");
   function links(p){
-    var l='<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub</a>';
+    var l=p.github?'<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub</a>':'';
     if(p.demo)l+='<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">Live demo '+ICON.ext+'</a>';
     return l;
   }
@@ -94,7 +94,7 @@ function openProject(id){
   h+='<div class="dsec"><h3>Key features</h3><ul>'+p.features.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>';
   h+='<div class="dsec"><h3>Technologies used</h3>'+p.techGroups.map(function(t){return '<div class="tech-label">'+esc(t[0])+'</div><div class="tags">'+tagHtml(t[1])+'</div>'}).join('')+'</div>';
   h+='<div class="dsec"><h3>My responsibilities</h3><ul>'+p.resp.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>';
-  var l='<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub repository</a>';
+  var l=p.github?'<a class="btn ghost" href="'+p.github+'" target="_blank" rel="noopener">'+ICON.gh+' GitHub repository</a>':'';
   if(p.demo)l+='<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">Live demo '+ICON.ext+'</a>';
   if(p.extraLink)l+='<a class="btn ghost" href="'+p.extraLink.href+'" target="_blank" rel="noopener">'+ICON.doc+' '+esc(p.extraLink.label)+'</a>';
   h+='<div class="dsec"><h3>Links</h3><div class="dlinks">'+l+'</div></div>';

@@ -55,6 +55,42 @@ var PROJECTS = [
     note:"All data is mock data. Project names are made up, interior images are AI-generated and floor plans are generic for each unit type."
   },
   {
+    id:"nextrend", featured:true, kind:"individual", type:"Individual project",
+    name:"NexTrend",
+    desc:"A dashboard that shows what people in Thailand are searching for, for anyone planning an online shop or a new product. It ranks about 190 products, services and interests by Google search interest over the past 5 years, and the data updates itself every day.",
+    role:"Individual project. I set the questions the dashboard should answer, chose the data sources and the rules for what the data can and cannot claim, and used AI tools to help write the code.",
+    tags:[["Languages",["Python"]],["Data",["DuckDB","Google Trends"]],["Dashboard",["Streamlit","Plotly"]],["Automation",["GitHub Actions"]]],
+    github:"",
+    demo:"https://nextrend-5fvspfjofja4kaexhdznl4.streamlit.app/",
+    image:{src:"assets/nextrend-trends.jpg",alt:"NexTrend history page showing search interest for one keyword over a year, with spikes marked in red",caption:"Search-interest history with spikes and a median baseline",href:"https://nextrend-5fvspfjofja4kaexhdznl4.streamlit.app/"},
+    overview:[
+      "NexTrend answers one question: what are people in Thailand interested in right now? It is a Thai-language dashboard for people with no analytics background.",
+      "It uses only free and permitted data. Every number can be traced back to a stored source file, and where the data cannot support a claim, such as age, gender or sales, the dashboard says so instead of estimating."
+    ],
+    features:[
+      "Trend ranking of about 190 products, services, activities, fashion, food and travel keywords, sorted by fastest rising, most popular now or starting to rise.",
+      "Opportunity map that splits keywords into four groups: rising, hot, cooling down and quiet.",
+      "Keyword pages with a 5-year chart, monthly seasonality and links to search further on Google Trends, Shopee and TikTok.",
+      "A separate page for Google Trending Now topics in Thailand.",
+      "Data collected every day by GitHub Actions and published to the live dashboard.",
+      "Keywords made comparable across many Google Trends requests by including the same anchor keyword in every batch."
+    ],
+    techGroups:[
+      ["Programming languages",["Python"]],
+      ["Data",["DuckDB","Google Trends (Trending Now feed and keyword interest)","httpx","pydantic"]],
+      ["Dashboard",["Streamlit","Plotly"]],
+      ["Testing",["pytest, run offline"]],
+      ["Automation and deployment",["GitHub Actions","Streamlit Community Cloud"]]
+    ],
+    resp:[
+      "Came up with the idea and defined what the dashboard should and should not claim.",
+      "Chose the data sources and checked that their terms allow this use.",
+      "Made the design decisions for a Thai audience without an analytics background.",
+      "Used AI tools to help write the code and tests, and set up the daily update and the live site."
+    ],
+    note:"Search interest is not sales. Age and gender filters are rough target groups set by me, because Google does not publish that breakdown."
+  },
+  {
     id:"qyntra", featured:true, kind:"individual", type:"Individual project",
     name:"QYNTRA",
     desc:"A personal research workbench for testing trading rules on historical gold (XAU/USD) prices. It runs backtests with trading costs, checks results for overfitting, and replays history candle by candle in a simulated account. It uses historical data only, with no live prices, broker or real money.",
